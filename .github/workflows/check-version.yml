@@ -67,9 +67,8 @@ jobs:
             ghcr.io/${{ github.repository }}
             ${{ secrets.DOCKER_HUB_USERNAME }}/goose
           tags: |
-            type=ref,event=branch
-            type=ref,event=tag
-            type=sha
+            type=raw,value=${{ steps.get_tag.outputs.tag }}
+            type=raw,value=latest
 
       - name: Setup QEMU
         uses: docker/setup-qemu-action@v3
